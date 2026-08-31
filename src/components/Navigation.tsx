@@ -62,26 +62,15 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
               light ? "text-on-ink" : "text-foreground",
             )}
           >
-            {links.map((l) =>
-              "to" in l ? (
-                <Link
-                  key={l.label}
-                  to={l.to}
-                  className="label rule-link transition-opacity hover:opacity-100"
-                >
-                  {l.label}
-                </Link>
-              ) : (
-                <Link
-                  key={l.label}
-                  to="/"
-                  hash={l.hash}
-                  className="label rule-link transition-opacity hover:opacity-100"
-                >
-                  {l.label}
-                </Link>
-              ),
-            )}
+            {links.map((l) => (
+              <Link
+                key={l.label}
+                to={l.to}
+                className="label rule-link transition-opacity hover:opacity-100"
+              >
+                {l.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-6">
