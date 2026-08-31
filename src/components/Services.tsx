@@ -56,7 +56,7 @@ export function Services() {
           }}
         >
           <img
-            src={projects[(active ?? 0) % projects.length].heroImage}
+            src={projects[(active ?? 0) % projects.length]!.heroImage}
             alt=""
             width={1600}
             height={1100}
