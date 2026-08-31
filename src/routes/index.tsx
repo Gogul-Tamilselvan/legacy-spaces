@@ -51,10 +51,6 @@ function Home() {
     <>
       <Navigation overHero />
       <main>
-        <h1 className="sr-only">
-          {studio.name} — interior design studio for residences, villas and commercial
-          spaces
-        </h1>
         <Hero />
         <Manifesto />
         <DesignerProfile />

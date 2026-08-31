@@ -64,6 +64,10 @@ export function Hero() {
             <span className="block overflow-hidden">
               <span data-hero-line className="block">
                 {studio.designer.name}
+                <span className="sr-only">
+                  {" "}
+                  — interior design studio for residences, villas and commercial spaces
+                </span>
               </span>
             </span>
           </h1>
