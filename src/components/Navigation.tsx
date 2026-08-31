@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { studio } from "@/data/studio";
 import { cn } from "@/lib/utils";
 
@@ -14,6 +14,7 @@ const links = [
 export function Navigation({ overHero = false }: { overHero?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -22,10 +23,21 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the menu whenever the route changes
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  // Lock body scroll + close on Escape while open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    if (open) window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -35,10 +47,12 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color,padding] duration-700",
-          scrolled
+          "fixed inset-x-0 top-0 transition-[background-color,backdrop-filter,border-color,padding] duration-700",
+          open ? "z-[70]" : "z-50",
+          scrolled && !open
             ? "border-b border-border/70 bg-background/85 py-4 backdrop-blur-md"
             : "border-b border-transparent py-7",
+          open && "py-4",
         )}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-10">
@@ -46,7 +60,7 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
             to="/"
             className={cn(
               "font-display text-xl leading-none tracking-tight transition-colors duration-500 md:text-2xl",
-              light ? "text-on-ink" : "text-foreground",
+              light || open ? "text-on-ink" : "text-foreground",
             )}
           >
             {studio.short}
@@ -86,19 +100,41 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
               Start a Project
             </Link>
 
+            {/* Hamburger — morphs into an X while the menu is open */}
             <button
               type="button"
-              onClick={() => setOpen(true)}
-              aria-label="Open menu"
+              onClick={() => setOpen((v) => !v)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
               className={cn(
-                "label flex items-center gap-3 lg:hidden",
-                light ? "text-on-ink" : "text-foreground",
+                "label relative z-[70] -mr-3 flex min-h-11 min-w-11 items-center justify-end gap-3 p-3 lg:hidden",
+                open ? "text-on-ink" : light ? "text-on-ink" : "text-foreground",
               )}
             >
-              Menu
-              <span aria-hidden className="flex w-6 flex-col gap-[5px]">
-                <span className="h-px w-full bg-current" />
-                <span className="h-px w-full bg-current" />
+              <span
+                className={cn(
+                  "transition-opacity duration-300",
+                  open ? "opacity-0" : "opacity-100",
+                )}
+              >
+                Menu
+              </span>
+              <span
+                aria-hidden
+                className="relative flex h-3 w-6 flex-col justify-between"
+              >
+                <span
+                  className={cn(
+                    "h-px w-full origin-center bg-current transition-transform duration-500",
+                    open && "translate-y-[5.5px] rotate-45",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "h-px w-full origin-center bg-current transition-transform duration-500",
+                    open && "-translate-y-[5.5px] -rotate-45",
+                  )}
+                />
               </span>
             </button>
           </div>
@@ -108,31 +144,27 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
       {/* Full-screen editorial overlay menu */}
       <div
         className={cn(
-          "fixed inset-0 z-[60] bg-ink text-on-ink transition-opacity duration-500 lg:hidden",
-          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+          "fixed inset-0 z-[60] bg-ink text-on-ink transition-[opacity,visibility] duration-500 lg:hidden",
+          open
+            ? "pointer-events-auto visible opacity-100"
+            : "pointer-events-none invisible opacity-0",
         )}
         aria-hidden={!open}
       >
-        <div className="flex h-full flex-col px-6 pb-12 pt-7">
-          <div className="flex items-center justify-between">
-            <span className="font-display text-xl">{studio.short}</span>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="label"
-            >
-              Close
-            </button>
-          </div>
-
+        <div className="flex h-full flex-col px-6 pb-12 pt-24">
           <nav aria-label="Mobile" className="mt-auto flex flex-col gap-1">
             {links.map((l, i) => (
               <Link
                 key={l.label}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className="display border-b border-on-ink/15 py-4 text-5xl"
+                className={cn(
+                  "display border-b border-on-ink/15 py-4 text-5xl transition-all duration-700",
+                  open
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-6 opacity-0",
+                )}
+                style={{ transitionDelay: open ? `${120 + i * 70}ms` : "0ms" }}
               >
                 <span className="label mr-4 align-super text-on-ink-muted">
                   {String(i + 1).padStart(2, "0")}
@@ -142,7 +174,13 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
             ))}
           </nav>
 
-          <div className="mt-10 flex flex-col gap-2 text-on-ink-muted">
+          <div
+            className={cn(
+              "mt-10 flex flex-col gap-2 text-on-ink-muted transition-all duration-700",
+              open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
+            )}
+            style={{ transitionDelay: open ? "520ms" : "0ms" }}
+          >
             <a href={`tel:${studio.contact.phone}`} className="label">
               {studio.contact.phone}
             </a>
