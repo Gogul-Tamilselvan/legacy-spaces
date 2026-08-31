@@ -42,7 +42,7 @@ function ServicesPage() {
 
   return (
     <>
-      <Navigation />
+      <Navigation overHero />
       <main>
         {/* Ink masthead */}
         <section className="bg-ink px-6 pb-20 pt-36 text-on-ink md:px-10 md:pb-28 md:pt-48">

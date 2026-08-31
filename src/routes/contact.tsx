@@ -26,7 +26,7 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <>
-      <Navigation />
+      <Navigation overHero />
       <main className="bg-ink text-on-ink">
         <div className="mx-auto grid max-w-[1600px] grid-cols-1 gap-x-16 px-6 pb-24 pt-36 md:px-10 md:pt-48 lg:grid-cols-[1fr_46%]">
           {/* Left: statement + details, sticky on desktop */}
