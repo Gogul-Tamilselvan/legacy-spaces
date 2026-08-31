@@ -60,7 +60,7 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
             to="/"
             className={cn(
               "font-display text-xl leading-none tracking-tight transition-colors duration-500 md:text-2xl",
-              light ? "text-on-ink" : "text-foreground",
+              light || open ? "text-on-ink" : "text-foreground",
             )}
           >
             {studio.short}
