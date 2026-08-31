@@ -16,13 +16,16 @@ export function Footer() {
           <Link to="/projects" className="label rule-link">
             Projects
           </Link>
-          <Link to="/" hash="designer" className="label rule-link">
+          <Link to="/about" className="label rule-link">
             About
           </Link>
-          <Link to="/" hash="legacy" className="label rule-link">
-            Legacy
+          <Link to="/services" className="label rule-link">
+            Services
           </Link>
-          <Link to="/" hash="contact" className="label rule-link">
+          <Link to="/process" className="label rule-link">
+            Process
+          </Link>
+          <Link to="/contact" className="label rule-link">
             Contact
           </Link>
           <a
