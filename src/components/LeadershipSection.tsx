@@ -52,7 +52,7 @@ export function LeadershipSection() {
         </Reveal>
 
         <div className="relative mt-20 grid grid-cols-12 gap-y-10">
-          <figure data-lead-a className="col-span-8 md:col-span-5">
+          <figure data-lead-a className="col-span-10 md:col-span-5">
             <img
               src={father}
               alt={`${studio.founder.name}, founder`}
@@ -75,7 +75,7 @@ export function LeadershipSection() {
 
           <figure
             data-lead-b
-            className="col-span-9 col-start-4 -mt-24 md:col-span-5 md:col-start-7 md:-mt-40"
+            className="col-span-10 col-start-3 mt-6 md:col-span-5 md:col-start-7 md:-mt-40"
           >
             <img
               src={designer}

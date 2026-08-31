@@ -60,7 +60,7 @@ export function ProcessTimeline() {
           <SectionLabel>Process</SectionLabel>
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-12 gap-x-10">
+        <div className="mt-14 grid grid-cols-12 gap-x-0 md:gap-x-10">
           <div className="relative col-span-12 lg:col-span-6">
             <div aria-hidden className="absolute left-0 top-0 h-full w-px bg-border" />
             <div

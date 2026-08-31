@@ -38,7 +38,7 @@ export function ContactSection() {
           </h2>
         </Reveal>
 
-        <div className="mt-20 grid grid-cols-12 gap-x-10 gap-y-16">
+        <div className="mt-20 grid grid-cols-12 gap-x-0 md:gap-x-10 gap-y-16">
           <div className="col-span-12 lg:col-span-7">
             <Reveal>
               <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">
