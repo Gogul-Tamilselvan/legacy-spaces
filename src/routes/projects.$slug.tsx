@@ -57,7 +57,7 @@ function Chapter({
   children: React.ReactNode;
 }) {
   return (
-    <section className="grid grid-cols-12 gap-x-10 gap-y-6 border-t border-border py-16 md:py-24">
+    <section className="grid grid-cols-12 gap-x-0 md:gap-x-10 gap-y-6 border-t border-border py-16 md:py-24">
       <div className="col-span-12 md:col-span-3">
         <span className="label text-bronze">{no}</span>
         <h2 className="label mt-3 text-muted-foreground">{title}</h2>

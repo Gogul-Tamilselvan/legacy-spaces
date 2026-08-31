@@ -57,7 +57,7 @@ function ProjectsIndex() {
             ))}
           </div>
 
-          <div className="mt-16 grid grid-cols-12 gap-x-10 gap-y-24">
+          <div className="mt-16 grid grid-cols-12 gap-x-0 md:gap-x-10 gap-y-24">
             {shown.map((p, i) => (
               <Reveal
                 key={p.slug}
