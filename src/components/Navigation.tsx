@@ -47,10 +47,12 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color,padding] duration-700",
-          scrolled
+          "fixed inset-x-0 top-0 transition-[background-color,backdrop-filter,border-color,padding] duration-700",
+          open ? "z-[70]" : "z-50",
+          scrolled && !open
             ? "border-b border-border/70 bg-background/85 py-4 backdrop-blur-md"
             : "border-b border-transparent py-7",
+          open && "py-4",
         )}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between px-6 md:px-10">
