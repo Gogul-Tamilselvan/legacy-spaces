@@ -4,12 +4,11 @@ import { studio } from "@/data/studio";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "About", hash: "designer" },
-  { label: "Legacy", hash: "legacy" },
+  { label: "About", to: "/about" },
   { label: "Projects", to: "/projects" },
-  { label: "Services", hash: "services" },
-  { label: "Process", hash: "process" },
-  { label: "Contact", hash: "contact" },
+  { label: "Services", to: "/services" },
+  { label: "Process", to: "/process" },
+  { label: "Contact", to: "/contact" },
 ] as const;
 
 export function Navigation({ overHero = false }: { overHero?: boolean }) {
@@ -63,32 +62,20 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
               light ? "text-on-ink" : "text-foreground",
             )}
           >
-            {links.map((l) =>
-              "to" in l ? (
-                <Link
-                  key={l.label}
-                  to={l.to}
-                  className="label rule-link transition-opacity hover:opacity-100"
-                >
-                  {l.label}
-                </Link>
-              ) : (
-                <Link
-                  key={l.label}
-                  to="/"
-                  hash={l.hash}
-                  className="label rule-link transition-opacity hover:opacity-100"
-                >
-                  {l.label}
-                </Link>
-              ),
-            )}
+            {links.map((l) => (
+              <Link
+                key={l.label}
+                to={l.to}
+                className="label rule-link transition-opacity hover:opacity-100"
+              >
+                {l.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-6">
             <Link
-              to="/"
-              hash="contact"
+              to="/contact"
               className={cn(
                 "label hidden border px-5 py-3 transition-colors duration-500 lg:inline-block",
                 light
@@ -140,34 +127,19 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
           </div>
 
           <nav aria-label="Mobile" className="mt-auto flex flex-col gap-1">
-            {links.map((l, i) =>
-              "to" in l ? (
-                <Link
-                  key={l.label}
-                  to={l.to}
-                  onClick={() => setOpen(false)}
-                  className="display border-b border-on-ink/15 py-4 text-5xl"
-                >
-                  <span className="label mr-4 align-super text-on-ink-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {l.label}
-                </Link>
-              ) : (
-                <Link
-                  key={l.label}
-                  to="/"
-                  hash={l.hash}
-                  onClick={() => setOpen(false)}
-                  className="display border-b border-on-ink/15 py-4 text-5xl"
-                >
-                  <span className="label mr-4 align-super text-on-ink-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {l.label}
-                </Link>
-              ),
-            )}
+            {links.map((l, i) => (
+              <Link
+                key={l.label}
+                to={l.to}
+                onClick={() => setOpen(false)}
+                className="display border-b border-on-ink/15 py-4 text-5xl"
+              >
+                <span className="label mr-4 align-super text-on-ink-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {l.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="mt-10 flex flex-col gap-2 text-on-ink-muted">

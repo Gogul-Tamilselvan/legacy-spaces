@@ -88,7 +88,7 @@ export function Hero() {
             >
               Explore Our Work
             </Link>
-            <Link data-hero-cta to="/" hash="contact" className="label rule-link">
+            <Link data-hero-cta to="/contact" className="label rule-link">
               Start a Conversation
             </Link>
           </div>
