@@ -7,12 +7,12 @@ import detailSite from "@/assets/detail-site.jpg";
 import detailMaterials from "@/assets/detail-materials.jpg";
 
 const stepImages = [
-  projects[0].heroImage,
+  projects[0]!.heroImage,
   detailMaterials,
-  projects[3].heroImage,
-  projects[2].heroImage,
+  projects[3]!.heroImage,
+  projects[2]!.heroImage,
   detailSite,
-  projects[4].heroImage,
+  projects[4]!.heroImage,
 ];
 
 export function ProcessTimeline() {
@@ -111,7 +111,7 @@ export function ProcessTimeline() {
                 />
               ))}
               <p className="label mt-4 text-muted-foreground">
-                {studio.process[active].no} — {studio.process[active].title}
+                {studio.process[active]?.no} — {studio.process[active]?.title}
               </p>
             </div>
           </div>

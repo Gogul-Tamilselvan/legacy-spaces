@@ -12,7 +12,7 @@ type Shot = { src: string; alt: string; caption: string; span: string };
 
 const shots: Shot[] = [
   {
-    src: projects[0].heroImage,
+    src: projects[0]!.heroImage,
     alt: "Oak-panelled living room in diffused daylight",
     caption: "The House of Quiet Light — living volume",
     span: "md:col-span-7 md:row-span-2",
@@ -115,9 +115,9 @@ export function Gallery() {
           aria-modal="true"
           aria-label="Image viewer"
           className="fixed inset-0 z-[70] flex flex-col bg-ink/97 text-on-ink"
-          onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+          onTouchStart={(e) => (touchX.current = e.touches[0]!.clientX)}
           onTouchEnd={(e) => {
-            const dx = e.changedTouches[0].clientX - touchX.current;
+            const dx = e.changedTouches[0]!.clientX - touchX.current;
             if (Math.abs(dx) > 60) move(dx < 0 ? 1 : -1);
           }}
         >
@@ -132,8 +132,8 @@ export function Gallery() {
 
           <div className="flex flex-1 items-center justify-center px-6 pb-6 md:px-10">
             <img
-              src={shots[open].src}
-              alt={shots[open].alt}
+              src={shots[open]!.src}
+              alt={shots[open]!.alt}
               className="max-h-[74vh] w-auto max-w-full object-contain"
             />
           </div>
@@ -142,7 +142,7 @@ export function Gallery() {
             <button type="button" onClick={() => move(-1)} className="label rule-link">
               Previous
             </button>
-            <p className="label text-on-ink-muted">{shots[open].caption}</p>
+            <p className="label text-on-ink-muted">{shots[open]!.caption}</p>
             <button type="button" onClick={() => move(1)} className="label rule-link">
               Next
             </button>

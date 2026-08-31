@@ -184,7 +184,7 @@ export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
-export function nextProject(slug: string) {
+export function nextProject(slug: string): Project {
   const i = projects.findIndex((p) => p.slug === slug);
-  return projects[(i + 1) % projects.length];
+  return projects[(i + 1) % projects.length]!;
 }

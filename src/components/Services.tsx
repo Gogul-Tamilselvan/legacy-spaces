@@ -36,7 +36,7 @@ export function Services() {
                   {s}
                 </h3>
                 <p className="hidden max-w-xs text-right text-sm leading-relaxed text-muted-foreground opacity-0 transition-opacity duration-500 group-hover:opacity-100 lg:block">
-                  {descriptions[i % descriptions.length]}
+                  {descriptions[i % descriptions.length]!}
                 </p>
               </div>
             </li>
