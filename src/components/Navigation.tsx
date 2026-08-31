@@ -4,12 +4,11 @@ import { studio } from "@/data/studio";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { label: "About", hash: "designer" },
-  { label: "Legacy", hash: "legacy" },
+  { label: "About", to: "/about" },
   { label: "Projects", to: "/projects" },
-  { label: "Services", hash: "services" },
-  { label: "Process", hash: "process" },
-  { label: "Contact", hash: "contact" },
+  { label: "Services", to: "/services" },
+  { label: "Process", to: "/process" },
+  { label: "Contact", to: "/contact" },
 ] as const;
 
 export function Navigation({ overHero = false }: { overHero?: boolean }) {
@@ -87,8 +86,7 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
 
           <div className="flex items-center gap-6">
             <Link
-              to="/"
-              hash="contact"
+              to="/contact"
               className={cn(
                 "label hidden border px-5 py-3 transition-colors duration-500 lg:inline-block",
                 light
