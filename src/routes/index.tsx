@@ -1,24 +1,75 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navigation } from "@/components/Navigation";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { Manifesto } from "@/components/Manifesto";
+import { DesignerProfile } from "@/components/DesignerProfile";
+import { LegacySection } from "@/components/LegacySection";
+import { LeadershipSection } from "@/components/LeadershipSection";
+import { ProjectShowcase } from "@/components/ProjectShowcase";
+import { Services } from "@/components/Services";
+import { Philosophy } from "@/components/Philosophy";
+import { ProcessTimeline } from "@/components/ProcessTimeline";
+import { Achievements } from "@/components/Achievements";
+import { Testimonials } from "@/components/Testimonials";
+import { Gallery } from "@/components/Gallery";
+import { ContactSection } from "@/components/ContactSection";
+import { studio } from "@/data/studio";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Aadesh Interiors — Legacy, Experience, Contemporary Design";
+const description =
+  "A family-led interior design studio in India composing residences, villas, offices and hospitality interiors around light, material and proportion.";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "InteriorDesignBusiness",
+          name: studio.name,
+          description,
+          telephone: studio.contact.phone,
+          email: studio.contact.email,
+          address: { "@type": "PostalAddress", addressLocality: "Chennai", addressCountry: "IN" },
+        }),
+      },
+    ],
+  }),
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Navigation overHero />
+      <main>
+        <h1 className="sr-only">
+          {studio.name} — interior design studio for residences, villas and commercial
+          spaces
+        </h1>
+        <Hero />
+        <Manifesto />
+        <DesignerProfile />
+        <LegacySection />
+        <LeadershipSection />
+        <ProjectShowcase />
+        <Services />
+        <Philosophy />
+        <ProcessTimeline />
+        <Achievements />
+        <Testimonials />
+        <Gallery />
+        <ContactSection />
+      </main>
+      <Footer />
+    </>
   );
 }
