@@ -127,34 +127,19 @@ export function Navigation({ overHero = false }: { overHero?: boolean }) {
           </div>
 
           <nav aria-label="Mobile" className="mt-auto flex flex-col gap-1">
-            {links.map((l, i) =>
-              "to" in l ? (
-                <Link
-                  key={l.label}
-                  to={l.to}
-                  onClick={() => setOpen(false)}
-                  className="display border-b border-on-ink/15 py-4 text-5xl"
-                >
-                  <span className="label mr-4 align-super text-on-ink-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {l.label}
-                </Link>
-              ) : (
-                <Link
-                  key={l.label}
-                  to="/"
-                  hash={l.hash}
-                  onClick={() => setOpen(false)}
-                  className="display border-b border-on-ink/15 py-4 text-5xl"
-                >
-                  <span className="label mr-4 align-super text-on-ink-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  {l.label}
-                </Link>
-              ),
-            )}
+            {links.map((l, i) => (
+              <Link
+                key={l.label}
+                to={l.to}
+                onClick={() => setOpen(false)}
+                className="display border-b border-on-ink/15 py-4 text-5xl"
+              >
+                <span className="label mr-4 align-super text-on-ink-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                {l.label}
+              </Link>
+            ))}
           </nav>
 
           <div className="mt-10 flex flex-col gap-2 text-on-ink-muted">
